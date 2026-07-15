@@ -161,6 +161,14 @@
     .mgmt-grid { grid-template-columns: 1fr 1fr; }
   }
 
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 28px; }
+    .eyebrow { font-size: 11px; }
+    .hero p.lead { font-size: 14px; }
+    .section-title { font-size: 20px; }
+    .timer-display { font-size: 34px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
@@ -178,8 +186,8 @@
 <header class="hero" style="background-color:#12172B;">
   <div class="wrap">
     <div class="eyebrow">🔥 순공부시간 늘리기 전문 · 🚶 귀인중 도보 1분</div>
-    <h1>오늘, <em>순공부시간</em>은<br>몇 시간이었나요? ⏱️</h1>
-    <p class="lead">😮‍💨 의지는 있지만 혼자서는 유혹거리가 너무 많죠. 원앤온리가 출결부터 학습태도까지 끝까지 함께 챙겨드려요 💪</p>
+    <h1>오늘, <em>순공부시간</em>은<br>몇 시간이었나요? <span style="font-size:0.5em;">⏱️</span></h1>
+    <p class="lead">😮‍💨 의지는 있지만 혼자서는 유혹거리가 너무 많죠.<br>원앤온리가 출결부터 학습태도까지<br>끝까지 함께 챙겨드려요 <span style="font-size:0.85em;">💪</span></p>
 
     <div class="cta-row">
       <a href="https://naver.me/xNpdrUGc" target="_blank" class="btn-primary">📝 지금 상담 예약하기</a>
@@ -196,15 +204,15 @@
     <div class="problem-list">
       <div class="problem-item">
         <span class="problem-num">📝</span>
-        <p class="problem-text"><b>계획은 매번 세우지만</b> 실행과 회고가 습관이 안 돼서, 똑같은 계획을 자꾸 다시 세우게 되죠 🔄</p>
+        <p class="problem-text"><b>계획은 매번 세우지만</b><br>실행과 회고가 습관이 안 돼서,<br>똑같은 계획을 자꾸 다시 세우게 되죠 🔄</p>
       </div>
       <div class="problem-item">
         <span class="problem-num">🤷</span>
-        <p class="problem-text"><b>결과는 알아도,</b> 아이가 실제로 뭘 얼마나 했는지 과정은 확인하기 어려우시죠 🤔</p>
+        <p class="problem-text"><b>결과는 알아도,</b><br>아이가 실제로 뭘 얼마나 했는지<br>과정은 확인하기 어려우시죠 🤔</p>
       </div>
       <div class="problem-item">
         <span class="problem-num">🚶</span>
-        <p class="problem-text"><b>평촌 학원가 접근성 최고예요!</b> 학원 다녀와서 바로 집중할 수 있는 환경까지 갖췄어요 (귀인중 도보 1분) 🙌</p>
+        <p class="problem-text"><b>평촌 학원가 접근성 최고예요!</b><br>학원 다녀와서 바로 집중할 수 있는<br>환경까지 갖췄어요 (귀인중 도보 1분) 🙌</p>
       </div>
     </div>
   </div>
@@ -215,27 +223,27 @@
     <div class="section-eyebrow">🛠️ 관리 내용</div>
     <h2 class="section-title serif">관리자가 대신 지켜봅니다 👀</h2>
     <p style="font-size:12px;color:var(--amber);font-weight:600;margin-bottom:12px;">※ 관리형 이용권 이용 시 제공되는 서비스예요 ✨</p>
-    <p class="section-desc">담당 매니저가 직접 곁에서 확인하고 관리해드려요 🧑‍🏫 원앤온리의 10년 관리 노하우 그대로요!</p>
+    <p class="section-desc">담당 매니저가 직접 곁에서 확인하고 관리해드려요 🧑‍🏫<br>원앤온리의 10년 관리 노하우 그대로요!</p>
     <div class="mgmt-grid">
       <div class="mgmt-card">
         <span class="icon">📋</span>
         <h3>출결 · 학습 플랜 관리</h3>
-        <p>QR 출결로 등원부터 하원까지 자동 기록하고, 오늘의 공부 계획까지 같이 챙겨드려요 ✅</p>
+        <p>QR 출결로 등원부터 하원까지 자동 기록하고,<br>오늘의 공부 계획까지 같이 챙겨드려요 ✅</p>
       </div>
       <div class="mgmt-card">
         <span class="icon">📵</span>
         <h3>모바일 · 수면 통제</h3>
-        <p>집중을 방해하는 요소는 관리자가 직접 통제해서 진짜 순공부시간을 확보해드려요 ⏰</p>
+        <p>집중을 방해하는 요소는 관리자가 직접 통제해서<br>진짜 순공부시간을 확보해드려요 ⏰</p>
       </div>
       <div class="mgmt-card">
         <span class="icon">🎯</span>
         <h3>자습 방향 · 인강 진도 관리</h3>
-        <p>개인별 학습 방향을 잡아드리고, 인강 진도까지 담당 매니저가 꼼꼼히 체크해요 🔍</p>
+        <p>개인별 학습 방향을 잡아드리고,<br>인강 진도까지 담당 매니저가 꼼꼼히 체크해요 🔍</p>
       </div>
       <div class="mgmt-card">
         <span class="icon">📩</span>
         <h3>학부모 · 학생 리포트</h3>
-        <p>등·하원 알림톡부터 학습 과정까지, 보호자님께 실시간으로 공유해드려요 💌</p>
+        <p>등·하원 알림톡부터 학습 과정까지,<br>보호자님께 실시간으로 공유해드려요 💌</p>
       </div>
     </div>
   </div>
@@ -248,7 +256,7 @@
     <div class="why-list">
       <div class="why-item">
         <div class="why-check">👨‍🏫</div>
-        <p><b>10년 학원강사 경력</b>으로 확실하게 관리해드려요 👍</p>
+        <p><b>학원강사 노하우</b>를 녹여 운영합니다 👍</p>
       </div>
       <div class="why-item">
         <div class="why-check">🗓️</div>
@@ -261,7 +269,7 @@
 <section id="pricing" style="background-color:#12172B;">
   <div class="wrap">
     <div class="section-eyebrow">💳 이용 안내</div>
-    <h2 class="section-title serif">이용권 가격</h2>
+    <h2 class="section-title serif">26년 여름방학 집중관리반<br>한정특가! <span style="color:var(--muted);font-size:0.55em;font-weight:500;">(다시는 오지 않을 가격)</span></h2>
     <p class="section-desc">✨ 희망 기간·일자·프로그램은 개별 맞춤도 가능해요!</p>
 
     <div class="price-tabs">
@@ -269,7 +277,7 @@
       <div class="price-tab" data-tab="managed" onclick="switchPriceTab('managed', this)">🎯 관리형</div>
     </div>
     <div id="tabDesc" style="font-size:13px;color:var(--muted);font-weight:500;margin-bottom:20px;line-height:1.5;">
-      📖 일반 독서실처럼, 정해진 시간 안에서 자발적으로 공부하는 방식이에요.
+      📖 정해진 시간 안에서 자발적으로 공부하는 방식이에요.
     </div>
 
     <div class="price-panel active" data-panel="general">
@@ -361,7 +369,7 @@
 
 <div class="footer-cta" id="contact" style="background-color:#12172B;">
   <h2 class="serif">🙋 지금 바로 상담을 예약해보세요</h2>
-  <p>담당 매니저가 개인별 학습 방향과 이용 규칙을 친절하게 안내해드려요 😊</p>
+  <p>담당 매니저가 개인별 학습 방향과<br>이용 규칙을 친절하게 안내해드려요 😊</p>
   <div class="cta-row" style="justify-content:center;">
     <a href="https://naver.me/xNpdrUGc" target="_blank" class="btn-primary">📝 네이버폼으로 상담 예약</a>
     <a href="tel:01081774587" class="btn-secondary">📞 전화 문의</a>
@@ -377,7 +385,7 @@
 <script>
   // Pricing tabs
   var tabDescriptions = {
-    general: '📖 일반 독서실처럼, 정해진 시간 안에서 자발적으로 공부하는 방식이에요.',
+    general: '📖 정해진 시간 안에서 자발적으로 공부하는 방식이에요.',
     managed: '🎯 출결, 모바일, 수면, 자세 관리를 도와 더 깊이있는 학습을 돕는 방식이에요.'
   };
   function switchPriceTab(tabName, el) {
