@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko" style="background-color:#12172B;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>원앤온리 스터디카페 | 순공부시간을 늘리는 관리형 스터디카페</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #12172B;
+    --ink-2: #1B2140;
+    --amber: #F5B942;
+    --amber-dim: #C99530;
+    --off-white: #EDEAE8;
+    --muted: #EDEAE8;
+    --line: rgba(237,234,232,0.12);
+  }
+  html {
+    scroll-behavior: smooth;
+    background-color: #12172B;
+    color-scheme: dark;
+  }
+  body {
+    background-color: #12172B;
+    background: var(--ink);
+    color: var(--off-white);
+    font-family: 'Pretendard', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  h1, h2, h3, .serif { font-family: 'Noto Serif KR', serif; }
+  a { text-decoration: none; color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(18,23,43,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
+  .logo span { color: var(--amber); }
+  .nav-cta {
+    font-size: 13px; font-weight: 600; color: var(--ink);
+    background: var(--amber); padding: 8px 16px; border-radius: 100px;
+  }
+
+  /* HERO */
+  .hero { padding: 64px 0 48px; position: relative; background-color: #12172B; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--amber);
+    letter-spacing: 0.08em; margin-bottom: 20px;
+  }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .hero h1 {
+    font-size: 34px; font-weight: 900; line-height: 1.35;
+    letter-spacing: -0.01em; margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: normal; color: var(--amber); }
+  .hero p.lead { color: var(--muted); font-weight: 500; font-size: 15.5px; margin-bottom: 32px; max-width: 480px; }
+
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--amber); color: var(--ink); font-weight: 700; font-size: 14.5px;
+    padding: 14px 24px; border-radius: 100px; display: inline-block;
+  }
+  .btn-secondary {
+    border: 1px solid var(--line); color: var(--off-white); font-weight: 600; font-size: 14.5px;
+    padding: 14px 24px; border-radius: 100px; display: inline-block;
+  }
+
+  /* SECTION GENERIC */
+  section { padding: 56px 0; border-top: 1px solid var(--line); background-color: #12172B; }
+  .section-eyebrow { font-size: 12px; font-weight: 700; color: var(--amber); letter-spacing: 0.08em; margin-bottom: 10px; }
+  .section-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .section-desc { color: var(--muted); font-weight: 500; font-size: 14.5px; margin-bottom: 32px; max-width: 480px; }
+
+  /* PROBLEM STATEMENTS */
+  .problem-list { display: flex; flex-direction: column; gap: 0; }
+  .problem-item {
+    display: flex; gap: 16px; padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .problem-item:last-child { border-bottom: none; }
+  .problem-num { font-size: 18px; flex-shrink: 0; width: 28px; }
+  .problem-text { font-size: 14.5px; color: var(--off-white); }
+  .problem-text b { color: var(--amber); font-weight: 600; }
+
+  /* MANAGEMENT GRID */
+  .mgmt-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .mgmt-card {
+    background: var(--ink-2); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px;
+  }
+  .mgmt-card .icon { font-size: 20px; margin-bottom: 10px; display: block; }
+  .mgmt-card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+  .mgmt-card p { font-size: 13px; color: var(--muted); }
+
+  /* WHY */
+  .why-list { display: flex; flex-direction: column; gap: 14px; }
+  .why-item { display: flex; gap: 12px; align-items: flex-start; }
+  .why-check {
+    width: 28px; height: 28px; border-radius: 50%; background: rgba(245,185,66,0.15);
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: -2px;
+  }
+  .why-item p { font-size: 14.5px; }
+  .why-item b { color: var(--amber); font-weight: 600; }
+
+  /* PRICING */
+  .price-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+  .price-tab {
+    font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 100px;
+    border: 1px solid var(--line); color: var(--muted); cursor: pointer;
+  }
+  .price-tab.active { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+  .price-panel { display: none; }
+  .price-panel.active { display: block; }
+  .price-card {
+    background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .price-card .name { font-size: 14px; font-weight: 600; color: var(--off-white); }
+  .price-card .desc { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+  .price-card .amount { font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 700; color: var(--amber); white-space: nowrap; }
+  .badge {
+    display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--ink);
+    background: var(--amber); padding: 3px 8px; border-radius: 6px; margin-bottom: 8px;
+  }
+
+  /* INFO */
+  .info-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .info-row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .label { color: var(--muted); font-weight: 500; }
+  .info-row .value { color: var(--off-white); font-weight: 500; text-align: right; }
+  .facility-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .tag { font-size: 12.5px; background: var(--ink-2); border: 1px solid var(--line); padding: 7px 12px; border-radius: 100px; color: var(--off-white); }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    text-align: center; padding: 64px 24px;
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+  }
+  .footer-cta h2 { font-size: 26px; margin-bottom: 12px; }
+  .footer-cta p { color: var(--muted); font-weight: 500; font-size: 14.5px; margin-bottom: 28px; }
+  footer { padding: 32px 24px; text-align: center; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); background-color: #12172B; }
+  footer .phone { color: var(--amber); font-weight: 600; }
+
+  @media (min-width: 640px) {
+    .hero h1 { font-size: 44px; }
+    .mgmt-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body style="background-color:#12172B;">
+
+<nav>
+  <div class="wrap">
+    <div class="logo">원앤<span>온리</span> 스터디카페</div>
+    <a href="https://naver.me/xNpdrUGc" target="_blank" class="nav-cta">📝 상담 예약</a>
+  </div>
+</nav>
+
+<header class="hero" style="background-color:#12172B;">
+  <div class="wrap">
+    <div class="eyebrow">🔥 순공부시간 늘리기 전문 · 🚶 귀인중 도보 1분</div>
+    <h1>오늘, <em>순공부시간</em>은<br>몇 시간이었나요? ⏱️</h1>
+    <p class="lead">😮‍💨 의지는 있지만 혼자서는 유혹거리가 너무 많죠. 원앤온리가 출결부터 학습태도까지 끝까지 함께 챙겨드려요 💪</p>
+
+    <div class="cta-row">
+      <a href="https://naver.me/xNpdrUGc" target="_blank" class="btn-primary">📝 지금 상담 예약하기</a>
+      <a href="#pricing" class="btn-secondary">💰 이용권 가격 보기</a>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;">⏱️ 입력에 약 30초 걸려요</p>
+  </div>
+</header>
+
+<section id="problem" style="background-color:#12172B;">
+  <div class="wrap">
+    <div class="section-eyebrow">😩 문제의식</div>
+    <h2 class="section-title serif">계획은 세우지만,<br>실행은 습관이 되지 않아요 😅</h2>
+    <div class="problem-list">
+      <div class="problem-item">
+        <span class="problem-num">📝</span>
+        <p class="problem-text"><b>계획은 매번 세우지만</b> 실행과 회고가 습관이 안 돼서, 똑같은 계획을 자꾸 다시 세우게 되죠 🔄</p>
+      </div>
+      <div class="problem-item">
+        <span class="problem-num">🤷</span>
+        <p class="problem-text"><b>결과는 알아도,</b> 아이가 실제로 뭘 얼마나 했는지 과정은 확인하기 어려우시죠 🤔</p>
+      </div>
+      <div class="problem-item">
+        <span class="problem-num">🚶</span>
+        <p class="problem-text"><b>평촌 학원가 접근성 최고예요!</b> 학원 다녀와서 바로 집중할 수 있는 환경까지 갖췄어요 (귀인중 도보 1분) 🙌</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="management" style="background-color:#12172B;">
+  <div class="wrap">
+    <div class="section-eyebrow">🛠️ 관리 내용</div>
+    <h2 class="section-title serif">관리자가 대신 지켜봅니다 👀</h2>
+    <p style="font-size:12px;color:var(--amber);font-weight:600;margin-bottom:12px;">※ 관리형 이용권 이용 시 제공되는 서비스예요 ✨</p>
+    <p class="section-desc">담당 매니저가 직접 곁에서 확인하고 관리해드려요 🧑‍🏫 원앤온리의 10년 관리 노하우 그대로요!</p>
+    <div class="mgmt-grid">
+      <div class="mgmt-card">
+        <span class="icon">📋</span>
+        <h3>출결 · 학습 플랜 관리</h3>
+        <p>QR 출결로 등원부터 하원까지 자동 기록하고, 오늘의 공부 계획까지 같이 챙겨드려요 ✅</p>
+      </div>
+      <div class="mgmt-card">
+        <span class="icon">📵</span>
+        <h3>모바일 · 수면 통제</h3>
+        <p>집중을 방해하는 요소는 관리자가 직접 통제해서 진짜 순공부시간을 확보해드려요 ⏰</p>
+      </div>
+      <div class="mgmt-card">
+        <span class="icon">🎯</span>
+        <h3>자습 방향 · 인강 진도 관리</h3>
+        <p>개인별 학습 방향을 잡아드리고, 인강 진도까지 담당 매니저가 꼼꼼히 체크해요 🔍</p>
+      </div>
+      <div class="mgmt-card">
+        <span class="icon">📩</span>
+        <h3>학부모 · 학생 리포트</h3>
+        <p>등·하원 알림톡부터 학습 과정까지, 보호자님께 실시간으로 공유해드려요 💌</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="background-color:#12172B;">
+  <div class="wrap">
+    <div class="section-eyebrow">⭐ 원앤온리여야만 하는 이유</div>
+    <h2 class="section-title serif">10년의 관리 노하우</h2>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-check">👨‍🏫</div>
+        <p><b>10년 학원강사 경력</b>으로 확실하게 관리해드려요 👍</p>
+      </div>
+      <div class="why-item">
+        <div class="why-check">🗓️</div>
+        <p>개인 일정에 맞춘 <b>맞춤 시간표</b>로 실천까지 관리해드려요 ✔️</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background-color:#12172B;">
+  <div class="wrap">
+    <div class="section-eyebrow">💳 이용 안내</div>
+    <h2 class="section-title serif">이용권 가격</h2>
+    <p class="section-desc">✨ 희망 기간·일자·프로그램은 개별 맞춤도 가능해요!</p>
+
+    <div class="price-tabs">
+      <div class="price-tab active" data-tab="general" onclick="switchPriceTab('general', this)">🪑 일반형</div>
+      <div class="price-tab" data-tab="managed" onclick="switchPriceTab('managed', this)">🎯 관리형</div>
+    </div>
+    <div id="tabDesc" style="font-size:13px;color:var(--muted);font-weight:500;margin-bottom:20px;line-height:1.5;">
+      📖 일반 독서실처럼, 정해진 시간 안에서 자발적으로 공부하는 방식이에요.
+    </div>
+
+    <div class="price-panel active" data-panel="general">
+      <div class="price-card">
+        <div>
+          <span class="badge">🔥 인기</span>
+          <div class="name">4주 자유이용권</div>
+        </div>
+        <div class="amount">10만원</div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="name">기간 자유이용권 · 3주</div>
+        </div>
+        <div class="amount">9만원</div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="name">기간 자유이용권 · 2주</div>
+        </div>
+        <div class="amount">8만원</div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="name">당일권 (종일)</div>
+          <div class="desc">2시간 3,000원부터 · 8시간 이상 12,000원</div>
+        </div>
+        <div class="amount">최소 3천원~</div>
+      </div>
+    </div>
+
+    <div class="price-panel" data-panel="managed">
+      <div class="price-card">
+        <div>
+          <div class="name">종일반</div>
+          <div class="desc">오전 10시 – 오후 10시</div>
+        </div>
+        <div class="amount">25,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="name">오전반</div>
+          <div class="desc">오전 10시 – 오후 4시</div>
+        </div>
+        <div class="amount">15,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="name">오후반</div>
+          <div class="desc">오후 4시 – 오후 10시</div>
+        </div>
+        <div class="amount">15,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="info" style="background-color:#12172B;">
+  <div class="wrap">
+    <div class="section-eyebrow">🏢 시설 · 운영 안내</div>
+    <h2 class="section-title serif">쾌적하고 안전하게, 몰입할 수 있도록</h2>
+    <div class="info-grid">
+      <div class="info-row">
+        <span class="label">📍 주소</span>
+        <span class="value">
+          <span class="badge" style="margin-bottom:6px;">🚶 귀인중 도보 1분</span><br>
+          <a href="https://map.naver.com/p/search/경기 안양시 동안구 관평로69번길 8-11" target="_blank" style="color:var(--amber);text-decoration:underline;">경기 안양시 동안구 관평로69번길 8-11 지층 ↗</a>
+        </span>
+      </div>
+      <div class="info-row">
+        <span class="label">🕒 일반형 운영시간</span>
+        <span class="value">평일 15:00–01:00<br>주말 08:00–01:00</span>
+      </div>
+      <div class="info-row">
+        <span class="label">🕒 관리형 운영시간 (방학)</span>
+        <span class="value">평일/주말 10:00–22:00</span>
+      </div>
+    </div>
+    <div class="facility-tags">
+      <span class="tag">🏗️ 신축 건물</span>
+      <span class="tag">🛗 엘리베이터</span>
+      <span class="tag">🚻 내부 화장실</span>
+      <span class="tag">🛋️ 라운지형 좌석</span>
+      <span class="tag">✏️ 집중 좌석 완비</span>
+      <span class="tag">👀 관리자 수시 순찰</span>
+    </div>
+  </div>
+</section>
+
+<div class="footer-cta" id="contact" style="background-color:#12172B;">
+  <h2 class="serif">🙋 지금 바로 상담을 예약해보세요</h2>
+  <p>담당 매니저가 개인별 학습 방향과 이용 규칙을 친절하게 안내해드려요 😊</p>
+  <div class="cta-row" style="justify-content:center;">
+    <a href="https://naver.me/xNpdrUGc" target="_blank" class="btn-primary">📝 네이버폼으로 상담 예약</a>
+    <a href="tel:01081774587" class="btn-secondary">📞 전화 문의</a>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:14px;margin-bottom:0;">⏱️ 입력에 약 30초 걸려요 · 전화 상담은 실시간 응대가 어려울 수 있어요</p>
+</div>
+
+<footer style="background-color:#12172B;">
+  원앤온리 스터디카페 · 상담문의 <span class="phone">010-8177-4587</span><br>
+  © 2026 One&Only Study Cafe
+</footer>
+
+<script>
+  // Pricing tabs
+  var tabDescriptions = {
+    general: '📖 일반 독서실처럼, 정해진 시간 안에서 자발적으로 공부하는 방식이에요.',
+    managed: '🎯 출결, 모바일, 수면, 자세 관리를 도와 더 깊이있는 학습을 돕는 방식이에요.'
+  };
+  function switchPriceTab(tabName, el) {
+    var tabs = document.querySelectorAll('.price-tab');
+    for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); }
+    var panels = document.querySelectorAll('.price-panel');
+    for (var j = 0; j < panels.length; j++) { panels[j].classList.remove('active'); }
+    el.classList.add('active');
+    document.querySelector('.price-panel[data-panel="' + tabName + '"]').classList.add('active');
+    document.getElementById('tabDesc').textContent = tabDescriptions[tabName];
+  }
+</script>
+
+</body>
+</html>
