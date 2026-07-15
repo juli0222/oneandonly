@@ -273,17 +273,41 @@
     <p class="section-desc">✨ 희망 기간·일자·프로그램은 개별 맞춤도 가능해요!</p>
 
     <div class="price-tabs">
-      <div class="price-tab active" data-tab="general" onclick="switchPriceTab('general', this)">🪑 일반형</div>
-      <div class="price-tab" data-tab="managed" onclick="switchPriceTab('managed', this)">🎯 관리형</div>
+      <div class="price-tab active" data-tab="managed" onclick="switchPriceTab('managed', this)">🎯 관리형 <span style="font-size:10px;background:var(--ink);color:var(--amber);padding:2px 6px;border-radius:100px;margin-left:2px;">추천</span></div>
+      <div class="price-tab" data-tab="general" onclick="switchPriceTab('general', this)">🪑 일반형</div>
     </div>
     <div id="tabDesc" style="font-size:13px;color:var(--muted);font-weight:500;margin-bottom:20px;line-height:1.5;">
-      📖 정해진 시간 안에서 자발적으로 공부하는 방식이에요.
+      🎯 출결, 모바일, 수면, 자세 관리를 도와 더 깊이있는 학습을 돕는 방식이에요.
     </div>
 
-    <div class="price-panel active" data-panel="general">
+    <div class="price-panel active" data-panel="managed">
       <div class="price-card">
         <div>
-          <span class="badge">🔥 인기</span>
+          <span class="badge">🔥 추천</span>
+          <div class="name">종일반</div>
+          <div class="desc">오전 10시 – 오후 10시</div>
+        </div>
+        <div class="amount">25,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="name">오전반</div>
+          <div class="desc">오전 10시 – 오후 4시</div>
+        </div>
+        <div class="amount">15,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="name">오후반</div>
+          <div class="desc">오후 4시 – 오후 10시</div>
+        </div>
+        <div class="amount">15,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
+      </div>
+    </div>
+
+    <div class="price-panel" data-panel="general">
+      <div class="price-card">
+        <div>
           <div class="name">4주 자유이용권</div>
         </div>
         <div class="amount">10만원</div>
@@ -306,30 +330,6 @@
           <div class="desc">2시간 3,000원부터 · 8시간 이상 12,000원</div>
         </div>
         <div class="amount">최소 3천원~</div>
-      </div>
-    </div>
-
-    <div class="price-panel" data-panel="managed">
-      <div class="price-card">
-        <div>
-          <div class="name">종일반</div>
-          <div class="desc">오전 10시 – 오후 10시</div>
-        </div>
-        <div class="amount">25,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
-      </div>
-      <div class="price-card">
-        <div>
-          <div class="name">오전반</div>
-          <div class="desc">오전 10시 – 오후 4시</div>
-        </div>
-        <div class="amount">15,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
-      </div>
-      <div class="price-card">
-        <div>
-          <div class="name">오후반</div>
-          <div class="desc">오후 4시 – 오후 10시</div>
-        </div>
-        <div class="amount">15,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
       </div>
     </div>
   </div>
