@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>원앤온리 스터디카페 | 등하원 체크</title>
+<style>
+  :root{
+    --navy: #12172B;
+    --navy-deep: #0B0E1C;
+    --card: #1A2038;
+    --card-line: #2A3152;
+    --amber: #F5B942;
+    --amber-deep: #D99A22;
+    --ink: #F5F3EE;
+    --muted: #8890A8;
+    --danger: #E2694F;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    background: radial-gradient(120% 100% at 50% 0%, #171D38 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    color: var(--ink);
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  .stage{ width:100%; max-width:400px; }
+
+  /* ---------- clock ---------- */
+  .clock-row{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-family: ui-monospace, 'SF Mono', 'Menlo', monospace;
+    color: var(--muted);
+    font-size:13px; letter-spacing:0.06em;
+    margin-bottom:28px;
+  }
+  .clock-dot{ width:6px; height:6px; border-radius:50%; background:var(--amber); animation: pulse 2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce){ .clock-dot{ animation:none; } }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  /* ---------- brand header ---------- */
+  .brand{ text-align:center; margin-bottom:36px; }
+  .brand-mark{
+    font-size:12px; letter-spacing:0.28em; color:var(--amber);
+    font-weight:600; margin-bottom:10px; text-transform:uppercase;
+  }
+  .brand-title{ font-size:22px; font-weight:700; letter-spacing:-0.01em; }
+
+  /* ---------- card ---------- */
+  .card{
+    background: var(--card);
+    border:1px solid var(--card-line);
+    border-radius:20px;
+    padding:28px 24px;
+    position:relative;
+  }
+
+  /* ---- screen: register ---- */
+  .field{ margin-bottom:16px; }
+  .field label{
+    display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500;
+  }
+  .field input{
+    width:100%; background:var(--navy-deep); border:1px solid var(--card-line);
+    border-radius:12px; padding:14px 16px; color:var(--ink); font-size:16px;
+    font-family:inherit; outline:none; transition:border-color .15s;
+  }
+  .field input:focus{ border-color:var(--amber); }
+  .pin-input{
+    font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; letter-spacing:0.5em; font-size:20px; text-align:center;
+  }
+  .hint{ font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5; }
+
+  .btn{
+    width:100%; border:none; border-radius:14px; padding:16px; font-size:16px;
+    font-weight:700; font-family:inherit; cursor:pointer; transition: transform .1s, filter .15s;
+  }
+  .btn:active{ transform: scale(0.98); }
+  .btn-primary{ background: var(--amber); color:var(--navy-deep); margin-top:8px; }
+  .btn-primary:hover{ filter:brightness(1.06); }
+  .btn:disabled{ opacity:0.4; cursor:not-allowed; }
+  .btn:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+
+  /* ---- screen: checkin ---- */
+  .student-name{ text-align:center; margin-bottom:22px; font-size:20px; font-weight:700; }
+
+  .stamp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .stamp-btn{
+    position:relative; overflow:hidden;
+    border-radius:18px; padding:22px 10px 18px; border:1.5px solid var(--card-line);
+    background: var(--navy-deep); cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    font-family:inherit; transition: border-color .15s, transform .1s, opacity .15s;
+  }
+  .stamp-btn:active{ transform: scale(0.97); }
+  .stamp-btn:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+  .stamp-btn .label{ font-size:17px; font-weight:800; color:var(--ink); }
+  .stamp-btn.tone-a{ border-color: rgba(245,185,66,0.35); }
+  .stamp-btn.tone-b{ border-color: rgba(226,105,79,0.3); }
+  .stamp-btn.tone-c{ border-color: rgba(122,168,235,0.32); }
+  .stamp-btn.tone-d{ border-color: rgba(148,214,166,0.3); }
+  .stamp-btn .glyph{
+    width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-weight:700; font-size:15px; flex-shrink:0;
+  }
+  .stamp-btn.tone-a .glyph{ background: rgba(245,185,66,0.14); color: var(--amber); }
+  .stamp-btn.tone-b .glyph{ background: rgba(226,105,79,0.14); color: var(--danger); }
+  .stamp-btn.tone-c .glyph{ background: rgba(122,168,235,0.14); color: #7AA8EB; }
+  .stamp-btn.tone-d .glyph{ background: rgba(148,214,166,0.14); color: #94D6A6; }
+  .stamp-btn:disabled{ opacity:0.32; cursor:not-allowed; }
+  .stamp-btn:disabled:active{ transform:none; }
+
+  /* ---- 외출 time picker panel ---- */
+  .time-panel{
+    margin-top:14px; padding:16px; border-radius:14px; background:var(--navy-deep);
+    border:1px solid var(--card-line); display:none;
+  }
+  .time-panel.show{ display:block; }
+  .time-panel label{ display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500; }
+  .time-panel .row{ display:flex; gap:8px; }
+  .time-panel input[type="time"]{
+    flex:1; background:var(--card); border:1px solid var(--card-line); border-radius:10px;
+    padding:12px; color:var(--ink); font-size:16px; font-family:inherit;
+  }
+  .time-panel .confirm{
+    background:var(--amber); color:var(--navy-deep); border:none; border-radius:10px;
+    padding:0 20px; font-weight:700; font-family:inherit; cursor:pointer;
+  }
+
+  .log{
+    margin-top:22px; padding-top:18px; border-top:1px dashed var(--card-line);
+  }
+  .log-title{ font-size:12px; color:var(--muted); margin-bottom:10px; font-weight:600; letter-spacing:0.02em;}
+  .log-empty{ font-size:13px; color:var(--muted); }
+  .log-item{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:13px; padding:8px 0; color:var(--ink);
+  }
+  .log-item .tag{
+    font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size:11px; padding:3px 8px; border-radius:6px; font-weight:700;
+  }
+  .tag.in{ background:rgba(245,185,66,0.16); color:var(--amber); }
+  .tag.out{ background:rgba(226,105,79,0.16); color:var(--danger); }
+  .tag.go{ background:rgba(122,168,235,0.16); color:#7AA8EB; }
+  .tag.back{ background:rgba(148,214,166,0.16); color:#94D6A6; }
+  .log-item .time{ color:var(--muted); font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size:12px; }
+
+  /* ---- stats + timeline ---- */
+  .stats-row{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:22px; }
+  .stat-card{
+    background:var(--navy-deep); border:1px solid var(--card-line); border-radius:12px;
+    padding:12px 8px; text-align:center;
+  }
+  .stat-card .stat-value{
+    font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size:16px; font-weight:700; color:var(--ink);
+  }
+  .stat-card .stat-label{ font-size:11px; color:var(--muted); margin-top:4px; }
+
+  .timeline{ margin-top:16px; }
+  .timeline-track{
+    position:relative; height:16px; border-radius:8px; background:var(--navy-deep);
+    border:1px solid var(--card-line); overflow:hidden;
+  }
+  .timeline-seg{ position:absolute; top:0; bottom:0; }
+  .timeline-seg.in{ background: var(--amber); }
+  .timeline-seg.go{ background: #7AA8EB; }
+  .timeline-now{
+    position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink);
+  }
+  .timeline-ticks{
+    display:flex; justify-content:space-between; margin-top:6px;
+    font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size:10px; color:var(--muted);
+  }
+  .timeline-legend{ display:flex; gap:14px; margin-top:10px; }
+  .timeline-legend span{ display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); }
+  .timeline-legend .dot{ width:8px; height:8px; border-radius:2px; }
+  .timeline-legend .dot.in{ background:var(--amber); }
+  .timeline-legend .dot.go{ background:#7AA8EB; }
+
+  /* ---- stamp overlay ---- */
+  .stamp-overlay{
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background: rgba(11,14,28,0.72); backdrop-filter: blur(2px);
+    opacity:0; pointer-events:none; transition: opacity .2s; z-index:10;
+  }
+  .stamp-overlay.show{ opacity:1; pointer-events:auto; }
+  .stamp-mark{
+    width:150px; height:150px; border-radius:50%;
+    border:4px solid var(--amber); display:flex; align-items:center; justify-content:center;
+    flex-direction:column; color:var(--amber);
+    transform: scale(2.2) rotate(-14deg); opacity:0;
+  }
+  .stamp-overlay.show .stamp-mark{
+    animation: stampDown .38s cubic-bezier(.2,1.4,.4,1) forwards;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stamp-overlay.show .stamp-mark{ animation:none; transform:scale(1) rotate(-6deg); opacity:1; }
+  }
+  @keyframes stampDown{
+    0%{ transform: scale(2.2) rotate(-14deg); opacity:0; }
+    60%{ transform: scale(0.94) rotate(-6deg); opacity:1; }
+    100%{ transform: scale(1) rotate(-6deg); opacity:1; }
+  }
+  .stamp-mark .big{ font-size:22px; font-weight:800; }
+  .stamp-mark .small{ font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size:11px; margin-top:4px; letter-spacing:0.05em; }
+
+  /* ---- postit (등원/하원 전용 메시지 카드) ---- */
+  .postit{
+    display:none; width:250px; padding:26px 22px 22px;
+    background: linear-gradient(155deg, #FDF3C7 0%, #F9E5A0 100%);
+    border-radius:4px 4px 40px 4px;
+    box-shadow: 0 18px 34px rgba(0,0,0,0.45), 0 2px 0 rgba(0,0,0,0.06) inset;
+    position:relative;
+    transform: scale(0.4) rotate(-8deg); opacity:0;
+  }
+  .stamp-overlay.mode-postit .postit{ display:block; }
+  .stamp-overlay.mode-postit.show .postit{
+    animation: postitIn .42s cubic-bezier(.2,1.2,.4,1) forwards;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stamp-overlay.mode-postit.show .postit{ animation:none; transform:scale(1) rotate(-3deg); opacity:1; }
+  }
+  @keyframes postitIn{
+    0%{ transform: scale(0.4) rotate(-10deg); opacity:0; }
+    60%{ transform: scale(1.05) rotate(-2deg); opacity:1; }
+    100%{ transform: scale(1) rotate(-3deg); opacity:1; }
+  }
+  .postit .tape{
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%) rotate(-2deg);
+    width:64px; height:22px; background:rgba(255,255,255,0.55);
+    border:1px solid rgba(255,255,255,0.7);
+  }
+  .postit .postit-tag{
+    display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.04em;
+    color:#8A6A1F; background:rgba(138,106,31,0.12); padding:3px 9px; border-radius:6px;
+    margin-bottom:14px;
+  }
+  .postit .postit-msg{
+    font-size:18px; font-weight:800; line-height:1.45; color:#3A2E0E;
+  }
+  .postit .postit-time{
+    margin-top:16px; font-family: ui-monospace, 'SF Mono', 'Menlo', monospace;
+    font-size:12px; color:#8A6A1F; opacity:0.8;
+  }
+  .stamp-overlay.mode-circle .stamp-mark{ display:flex; }
+  .stamp-overlay.mode-postit .stamp-mark{ display:none; }
+  .stamp-overlay.mode-circle .postit{ display:none; }
+
+  .footer-note{ text-align:center; font-size:11px; color:var(--muted); margin-top:20px; line-height:1.6; }
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="clock-row"><span class="clock-dot"></span><span id="clock">--:--:--</span></div>
+  <div class="brand">
+    <div class="brand-mark">One &amp; Only Study Cafe</div>
+    <div class="brand-title">원앤온리 스터디카페</div>
+  </div>
+
+  <!-- Screen 1: 최초 등록 -->
+  <div class="card screen active" id="screen-register">
+    <div class="field">
+      <label for="name">학생 이름</label>
+      <input id="name" type="text" placeholder="예: 김민준" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="pin">PIN 4자리</label>
+      <input id="pin" class="pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="••••">
+      <div class="hint">처음 오셨다면 학부모님과 함께 정하신 4자리 번호를 입력해주세요. 다음부터는 이 기기에서 자동으로 인식돼요.</div>
+    </div>
+    <button class="btn btn-primary" id="btn-register" disabled>확인하고 시작하기</button>
+  </div>
+
+  <!-- Screen 2: 등하원 체크 -->
+  <div class="card screen" id="screen-checkin">
+    <div class="student-name" id="display-name">김민준 학생</div>
+
+    <div class="stamp-grid">
+      <button class="stamp-btn tone-a" id="btn-checkin">
+        <div class="glyph">IN</div>
+        <div class="label">등원</div>
+      </button>
+      <button class="stamp-btn tone-b" id="btn-checkout" disabled>
+        <div class="glyph">OUT</div>
+        <div class="label">하원</div>
+      </button>
+      <button class="stamp-btn tone-c" id="btn-go" disabled>
+        <div class="glyph">GO</div>
+        <div class="label">외출</div>
+      </button>
+      <button class="stamp-btn tone-d" id="btn-back" disabled>
+        <div class="glyph">OK</div>
+        <div class="label">복귀</div>
+      </button>
+    </div>
+
+    <div class="time-panel" id="time-panel">
+      <label for="return-time">몇 시까지 복귀하나요?</label>
+      <div class="row">
+        <input type="time" id="return-time">
+        <button class="confirm" id="btn-go-confirm">외출하기</button>
+      </div>
+    </div>
+
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-present">0분</div>
+        <div class="stat-label">재원시간</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-go-count">0회</div>
+        <div class="stat-label">외출횟수</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-go-time">0분</div>
+        <div class="stat-label">외출시간</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-track" id="timeline-track"></div>
+      <div class="timeline-ticks"><span>10시</span><span>13시</span><span>16시</span><span>19시</span><span>22시</span></div>
+      <div class="timeline-legend">
+        <span><i class="dot in"></i>재원</span>
+        <span><i class="dot go"></i>외출</span>
+      </div>
+    </div>
+
+    <div class="log">
+      <div class="log-title">오늘의 기록</div>
+      <div id="log-list"><div class="log-empty">아직 기록이 없어요</div></div>
+    </div>
+  </div>
+
+  <div class="footer-note">문의: 010-8177-4587 · 이 화면은 프로토타입이며<br>실제 알림톡 발송은 다음 단계에서 연동됩니다</div>
+</div>
+
+<div class="stamp-overlay" id="overlay">
+  <div class="stamp-mark" id="stamp-mark">
+    <div class="big" id="stamp-text">등원</div>
+    <div class="small" id="stamp-time">09:42</div>
+  </div>
+  <div class="postit" id="postit">
+    <div class="tape"></div>
+    <div class="postit-tag" id="postit-tag">등원 완료</div>
+    <div class="postit-msg" id="postit-msg">오늘도 출석 성공, 이제 집중 모드 ON 🔥</div>
+    <div class="postit-time" id="postit-time">09:42 도착</div>
+  </div>
+</div>
+
+<script>
+  // ---- clock ----
+  function tick(){
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    const ss = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('clock').textContent = `${hh}:${mm}:${ss}`;
+    if(typeof renderTimeline === 'function' && document.getElementById('screen-checkin').classList.contains('active')){
+      renderTimeline();
+    }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- in-memory session state (no backend yet) ----
+  let student = null;
+  const logs = [];
+
+  const nameInput = document.getElementById('name');
+  const pinInput = document.getElementById('pin');
+  const registerBtn = document.getElementById('btn-register');
+
+  function validateForm(){
+    registerBtn.disabled = !(nameInput.value.trim().length > 0 && pinInput.value.length === 4);
+  }
+  nameInput.addEventListener('input', validateForm);
+  pinInput.addEventListener('input', () => {
+    pinInput.value = pinInput.value.replace(/\D/g,'').slice(0,4);
+    validateForm();
+  });
+
+  registerBtn.addEventListener('click', () => {
+    student = nameInput.value.trim();
+    document.getElementById('display-name').textContent = `${student} 학생`;
+    document.getElementById('screen-register').classList.remove('active');
+    document.getElementById('screen-checkin').classList.add('active');
+  });
+
+  // ---- stamp logic ----
+  const overlay = document.getElementById('overlay');
+  const stampText = document.getElementById('stamp-text');
+  const stampTime = document.getElementById('stamp-time');
+  const logList = document.getElementById('log-list');
+  const timePanel = document.getElementById('time-panel');
+  const returnTimeInput = document.getElementById('return-time');
+  const track = document.getElementById('timeline-track');
+  const statPresent = document.getElementById('stat-present');
+  const statGoCount = document.getElementById('stat-go-count');
+  const statGoTime = document.getElementById('stat-go-time');
+
+  const LABEL = { in:'등원', out:'하원', go:'외출', back:'복귀' };
+  const COLOR = { in:'var(--amber)', out:'var(--danger)', go:'#7AA8EB', back:'#94D6A6' };
+  const postit = document.getElementById('postit');
+  const postitTag = document.getElementById('postit-tag');
+  const postitMsg = document.getElementById('postit-msg');
+  const postitTime = document.getElementById('postit-time');
+
+  const MSG_IN = [
+    '오늘도 출석 성공, 이제 집중 모드 ON 🔥',
+    '폰은 잠깐 안녕, 오늘도 화이팅',
+    '여기 온 것만으로 반은 이긴 거야',
+    '오늘 목표만 딱 깨고 가자',
+    '자리 앉았으면 이제 딴생각 금지, 시작!',
+    '오늘도 갓생 스타트',
+    '출첵 완료, 이제 진짜 시작이야',
+    '오늘 하루도 집중력 풀가동',
+    '딱 오늘 할 것만 보자, 가자',
+    '여기 앉은 순간부터 오늘의 나 시작'
+  ];
+  const MSG_OUT = [
+    '오늘 진짜 애썼다, 수고 많았어 🙌',
+    '오늘의 나, 좀 멋있었다',
+    '하루 또 클리어, 내일 또 만나',
+    '집중한 시간은 다 어디 안 가고 남아있어',
+    '오늘치 다 했다, 이제 폰 마음껏 봐도 돼 📱',
+    '오늘 하루도 잘 버텼다',
+    '수고했어, 내일의 너가 고마워할 거야',
+    '오늘 몫은 다 끝냈다, 편히 쉬어',
+    '하루 미션 완료, 잘했어',
+    '오늘도 하나 해냈다, 굿잡'
+  ];
+  function pickMessage(type){
+    const pool = type === 'in' ? MSG_IN : MSG_OUT;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  const btnIn = document.getElementById('btn-checkin');
+  const btnOut = document.getElementById('btn-checkout');
+  const btnGo = document.getElementById('btn-go');
+  const btnBack = document.getElementById('btn-back');
+
+  // status: 'idle' (등원 전/하원 후) -> 'in' (재원 중) -> 'out' (외출 중)
+  let status = 'idle';
+
+  function updateButtons(){
+    btnIn.disabled   = status !== 'idle';
+    btnOut.disabled  = status !== 'in';
+    btnGo.disabled   = status !== 'in';
+    btnBack.disabled = status !== 'out';
+    if(status !== 'in') timePanel.classList.remove('show');
+  }
+
+  function nowStr(){
+    return new Date().toLocaleTimeString('ko-KR', { hour:'2-digit', minute:'2-digit' });
+  }
+
+  function fireStamp(type, extra){
+    const timeStr = nowStr();
+
+    if(type === 'in' || type === 'out'){
+      overlay.classList.remove('mode-circle');
+      overlay.classList.add('mode-postit');
+      postitTag.textContent = `${LABEL[type]} 완료`;
+      postitMsg.textContent = pickMessage(type);
+      postitTime.textContent = `${timeStr} ${type === 'in' ? '도착' : '하원'}`;
+    } else {
+      overlay.classList.remove('mode-postit');
+      overlay.classList.add('mode-circle');
+      stampText.textContent = LABEL[type];
+      stampTime.textContent = extra ? `${timeStr} · ${extra}` : timeStr;
+      document.getElementById('stamp-mark').style.color = COLOR[type];
+      document.getElementById('stamp-mark').style.borderColor = COLOR[type];
+    }
+
+    overlay.classList.add('show');
+    setTimeout(() => overlay.classList.remove('show'), type === 'in' || type === 'out' ? 1600 : 900);
+
+    logs.unshift({ type, time: timeStr, extra, ts: Date.now() });
+    renderLog();
+    renderTimeline();
+  }
+
+  function renderLog(){
+    if(logs.length === 0){
+      logList.innerHTML = '<div class="log-empty">아직 기록이 없어요</div>';
+      return;
+    }
+    logList.innerHTML = logs.map(l => `
+      <div class="log-item">
+        <span class="tag ${l.type}">${LABEL[l.type]}${l.extra ? ` · ${l.extra}까지` : ''}</span>
+        <span class="time">${l.time}</span>
+      </div>
+    `).join('');
+  }
+
+  // ---- timeline visualization (09:00–22:00 운영시간 기준) ----
+  function formatDuration(ms){
+    const mins = Math.max(0, Math.round(ms / 60000));
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return h > 0 ? `${h}시간 ${m}분` : `${m}분`;
+  }
+
+  function dayBounds(){
+    const base = new Date();
+    const start = new Date(base); start.setHours(10,0,0,0);
+    const end = new Date(base); end.setHours(22,0,0,0);
+    return { start: start.getTime(), end: end.getTime() };
+  }
+
+  function buildSegments(){
+    // 오래된 순으로 정렬 후 in/out 구간 계산
+    const chrono = [...logs].reverse();
+    const segments = [];
+    let openStart = null, openKind = null;
+    chrono.forEach(ev => {
+      if(ev.type === 'in'){ openStart = ev.ts; openKind = 'in'; }
+      else if(ev.type === 'go'){
+        if(openStart !== null){ segments.push({ start: openStart, end: ev.ts, kind: openKind }); }
+        openStart = ev.ts; openKind = 'go';
+      } else if(ev.type === 'back'){
+        if(openStart !== null){ segments.push({ start: openStart, end: ev.ts, kind: openKind }); }
+        openStart = ev.ts; openKind = 'in';
+      } else if(ev.type === 'out'){
+        if(openStart !== null){ segments.push({ start: openStart, end: ev.ts, kind: openKind }); }
+        openStart = null; openKind = null;
+      }
+    });
+    if(openStart !== null){ segments.push({ start: openStart, end: Date.now(), kind: openKind }); }
+    return segments;
+  }
+
+  function renderTimeline(){
+    const { start: dayStart, end: dayEnd } = dayBounds();
+    const span = dayEnd - dayStart;
+    const segments = buildSegments();
+
+    track.innerHTML = segments.map(seg => {
+      const s = Math.min(Math.max(seg.start, dayStart), dayEnd);
+      const e = Math.min(Math.max(seg.end, dayStart), dayEnd);
+      if(e <= s) return '';
+      const left = ((s - dayStart) / span) * 100;
+      const width = ((e - s) / span) * 100;
+      return `<div class="timeline-seg ${seg.kind}" style="left:${left}%; width:${width}%;"></div>`;
+    }).join('');
+
+    const now = Date.now();
+    if(now >= dayStart && now <= dayEnd){
+      const nowLeft = ((now - dayStart) / span) * 100;
+      track.innerHTML += `<div class="timeline-now" style="left:${nowLeft}%;"></div>`;
+    }
+
+    let presentMs = 0, goMs = 0, goCount = 0;
+    segments.forEach(seg => {
+      const dur = seg.end - seg.start;
+      if(seg.kind === 'in') presentMs += dur;
+      else { goMs += dur; goCount++; }
+    });
+    statPresent.textContent = formatDuration(presentMs);
+    statGoCount.textContent = `${goCount}회`;
+    statGoTime.textContent = formatDuration(goMs);
+  }
+
+  btnIn.addEventListener('click', () => {
+    fireStamp('in');
+    status = 'in';
+    updateButtons();
+  });
+
+  btnOut.addEventListener('click', () => {
+    fireStamp('out');
+    status = 'idle';
+    updateButtons();
+  });
+
+  btnGo.addEventListener('click', () => {
+    const d = new Date(Date.now() + 60 * 60000);
+    returnTimeInput.value = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    timePanel.classList.add('show');
+  });
+
+  document.getElementById('btn-go-confirm').addEventListener('click', () => {
+    if(!returnTimeInput.value) return;
+    fireStamp('go', returnTimeInput.value);
+    status = 'out';
+    timePanel.classList.remove('show');
+    updateButtons();
+  });
+
+  btnBack.addEventListener('click', () => {
+    fireStamp('back');
+    status = 'in';
+    updateButtons();
+  });
+
+  updateButtons();
+</script>
+
+</body>
+</html>
