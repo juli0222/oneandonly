@@ -153,15 +153,16 @@
   .log-item .time{ color:var(--muted); font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size:12px; }
 
   /* ---- stats + timeline ---- */
-  .stats-row{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:22px; }
-  .stat-card{
-    background:var(--navy-deep); border:1px solid var(--card-line); border-radius:12px;
-    padding:12px 8px; text-align:center;
+  .meta-section{ margin-top:20px; padding-top:14px; border-top:1px dashed var(--card-line); }
+  .meta-row{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--muted); }
+  .meta-row + .meta-row{ margin-top:10px; }
+  .meta-item{ display:inline-flex; align-items:center; gap:5px; }
+  .meta-item b{
+    color:var(--ink); font-weight:700;
+    font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size:13px;
   }
-  .stat-card .stat-value{
-    font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size:16px; font-weight:700; color:var(--ink);
-  }
-  .stat-card .stat-label{ font-size:11px; color:var(--muted); margin-top:4px; }
+  .meta-item.alert b{ color:var(--danger); }
+  .meta-caption{ font-size:11px; color:var(--muted); margin-left:auto; }
 
   .timeline{ margin-top:16px; }
   .timeline-track{
@@ -312,18 +313,17 @@
       </div>
     </div>
 
-    <div class="stats-row" id="stats-row">
-      <div class="stat-card">
-        <div class="stat-value" id="stat-present">0분</div>
-        <div class="stat-label">재원시간</div>
+    <div class="meta-section">
+      <div class="meta-row">
+        <span class="meta-item">재원 <b id="stat-present">0분</b></span>
+        <span class="meta-item">외출 <b id="stat-go-count">0회</b></span>
+        <span class="meta-item">외출시간 <b id="stat-go-time">0분</b></span>
       </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-go-count">0회</div>
-        <div class="stat-label">외출횟수</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-go-time">0분</div>
-        <div class="stat-label">외출시간</div>
+      <div class="meta-row">
+        <span class="meta-item" data-control="sleep">😴 <b id="control-sleep-count">0회</b></span>
+        <span class="meta-item" data-control="phone">📱 <b id="control-phone-count">0회</b></span>
+        <span class="meta-item" data-control="posture">🪑 <b id="control-posture-count">0회</b></span>
+        <span class="meta-caption">3회부터 알림톡 발송</span>
       </div>
     </div>
 
@@ -375,6 +375,21 @@
   // ---- in-memory session state (no backend yet) ----
   let student = null;
   const logs = [];
+
+  // ---- 통제 현황 (목업 데모 데이터 — 실제로는 Supabase에서 선생님이 기록한 값을 실시간 반영) ----
+  const controls = { sleep: 1, phone: 3, posture: 0 };
+
+  function renderControls(){
+    Object.keys(controls).forEach(key => {
+      const count = controls[key];
+      const countEl = document.getElementById(`control-${key}-count`);
+      const itemEl = document.querySelector(`.meta-item[data-control="${key}"]`);
+      if(!countEl || !itemEl) return;
+      countEl.textContent = `${count}회`;
+      itemEl.classList.toggle('alert', count >= 3);
+    });
+  }
+  renderControls();
 
   const nameInput = document.getElementById('name');
   const pinInput = document.getElementById('pin');
@@ -483,7 +498,7 @@
     }
 
     overlay.classList.add('show');
-    setTimeout(() => overlay.classList.remove('show'), type === 'in' || type === 'out' ? 1600 : 900);
+    setTimeout(() => overlay.classList.remove('show'), type === 'in' || type === 'out' ? 2600 : 900);
 
     logs.unshift({ type, time: timeStr, extra, ts: Date.now() });
     renderLog();
