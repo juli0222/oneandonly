@@ -137,6 +137,27 @@
     background: var(--amber); padding: 3px 8px; border-radius: 6px; margin-bottom: 8px;
   }
 
+  /* 겨울방학 시즌 */
+  .season-box {
+    margin-top: 28px; padding: 18px 20px; border-radius: 14px;
+    background: var(--ink-2); border: 1px solid var(--amber-dim);
+  }
+  .season-box .t { font-size: 14px; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
+  .season-box .d { font-size: 14.5px; font-weight: 500; }
+  .extra-list { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .extra-list h3 { font-size: 15.5px; }
+  .price-card.main { border-color: var(--amber); }
+  .price-card.main .amount { font-size: 26px; }
+  .price-card .was { display: block; text-align: right; font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: line-through; }
+  .note-card {
+    background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 12px; font-size: 13.5px;
+  }
+  .note-card .t { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .note-card b { color: var(--amber); font-weight: 600; }
+  .note-card.warn { border-color: rgba(255,138,122,0.55); }
+  .note-card.warn .t { color: #FF9C8E; }
+
   /* INFO */
   .info-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
   .info-row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
@@ -194,6 +215,11 @@
       <a href="#pricing" class="btn-secondary">💰 이용권 가격 보기</a>
     </div>
     <p style="font-size:12px;color:var(--muted);margin-top:10px;">⏱️ 입력에 약 30초 걸려요</p>
+
+    <div class="season-box">
+      <div class="t">❄️ 2027 겨울방학 순공부시간 확보 프로젝트</div>
+      <div class="d">1~2월 관리형 · 주말 포함 모든 요일<br>오전 10시부터 오후 10시까지</div>
+    </div>
   </div>
 </header>
 
@@ -221,29 +247,45 @@
 <section id="management" style="background-color:#12172B;">
   <div class="wrap">
     <div class="section-eyebrow">🛠️ 관리 내용</div>
-    <h2 class="section-title serif">관리자가 대신 지켜봅니다 👀</h2>
+    <h2 class="section-title serif">4대 밀착 관리 시스템 👀</h2>
     <p style="font-size:12px;color:var(--amber);font-weight:600;margin-bottom:12px;">※ 관리형 이용권 이용 시 제공되는 서비스예요 ✨</p>
     <p class="section-desc">담당 매니저가 직접 곁에서 확인하고 관리해드려요 🧑‍🏫<br>원앤온리의 10년 관리 노하우 그대로요!</p>
     <div class="mgmt-grid">
       <div class="mgmt-card">
-        <span class="icon">📋</span>
-        <h3>출결 · 학습 플랜 관리</h3>
-        <p>QR 출결로 등원부터 하원까지 자동 기록하고,<br>오늘의 공부 계획까지 같이 챙겨드려요 ✅</p>
-      </div>
-      <div class="mgmt-card">
         <span class="icon">📵</span>
-        <h3>모바일 · 수면 통제</h3>
-        <p>집중을 방해하는 요소는 관리자가 직접 통제해서<br>진짜 순공부시간을 확보해드려요 ⏰</p>
+        <h3>모바일 통제</h3>
+        <p>학습에 불필요한 모바일은<br>등원할 때 필수로 제출해요 🔒</p>
       </div>
       <div class="mgmt-card">
-        <span class="icon">🎯</span>
-        <h3>자습 방향 · 인강 진도 관리</h3>
-        <p>개인별 학습 방향을 잡아드리고,<br>인강 진도까지 담당 매니저가 꼼꼼히 체크해요 🔍</p>
+        <span class="icon">🪑</span>
+        <h3>자세 통제</h3>
+        <p>집중할 수 있도록<br>바른 자세를 지도해드려요 ✨</p>
       </div>
       <div class="mgmt-card">
-        <span class="icon">📩</span>
-        <h3>학부모 · 학생 리포트</h3>
-        <p>등·하원 알림톡부터 학습 과정까지,<br>보호자님께 실시간으로 공유해드려요 💌</p>
+        <span class="icon">⏰</span>
+        <h3>수면 통제</h3>
+        <p>졸음을 방지하도록 수시로 순회하고,<br>졸면 바로 깨워드려요 👋</p>
+      </div>
+      <div class="mgmt-card">
+        <span class="icon">🗒️</span>
+        <h3>플래너 관리</h3>
+        <p>올바른 플래너 작성으로 학습 패턴을<br>파악하고 피드백해드려요 ✅</p>
+      </div>
+    </div>
+
+    <div class="extra-list">
+      <h3>이런 것도 함께 챙겨드려요 💛</h3>
+      <div class="why-item">
+        <div class="why-check">📋</div>
+        <p><b>출결 관리</b><br>QR 출결로 등원부터 하원까지 자동 기록해요</p>
+      </div>
+      <div class="why-item">
+        <div class="why-check">🎯</div>
+        <p><b>자습 방향 · 인강 진도 관리</b><br>개인별 학습 방향을 잡고, 인강 진도까지 꼼꼼히 체크해요</p>
+      </div>
+      <div class="why-item">
+        <div class="why-check">📩</div>
+        <p><b>학부모 · 학생 리포트</b><br>등·하원 알림톡부터 학습 과정까지, 보호자님께 실시간으로 공유해드려요</p>
       </div>
     </div>
   </div>
@@ -269,8 +311,8 @@
 <section id="pricing" style="background-color:#12172B;">
   <div class="wrap">
     <div class="section-eyebrow">💳 이용 안내</div>
-    <h2 class="section-title serif">26년 여름방학 집중관리반<br>한정특가! <span style="color:var(--muted);font-size:0.55em;font-weight:500;">(다시는 오지 않을 가격)</span></h2>
-    <p class="section-desc">✨ 희망 기간·일자·프로그램은 개별 맞춤도 가능해요!</p>
+    <h2 class="section-title serif">2027 겨울방학<br>순공부시간 확보 프로젝트 ❄️</h2>
+    <p class="section-desc">✨ 희망 기간·일자·시간, 모두 개별 맞춤 가능해요!</p>
 
     <div class="price-tabs">
       <div class="price-tab active" data-tab="managed" onclick="switchPriceTab('managed', this)">🎯 관리형 <span style="font-size:10px;background:var(--ink);color:var(--amber);padding:2px 6px;border-radius:100px;margin-left:2px;">추천</span></div>
@@ -281,27 +323,35 @@
     </div>
 
     <div class="price-panel active" data-panel="managed">
-      <div class="price-card">
+      <div class="price-card main">
         <div>
-          <span class="badge">🔥 추천</span>
-          <div class="name">종일반</div>
-          <div class="desc">오전 10시 – 오후 10시</div>
+          <span class="badge">❄️ 1~2월</span>
+          <div class="name">6시간 당</div>
+          <div class="desc">주말 포함 매일<br>오전 10시 – 오후 10시</div>
         </div>
-        <div class="amount">25,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
+        <div class="amount">20,000원</div>
       </div>
+
+      <!-- 웰컴백 할인: 공개하고 싶지 않으면 여기부터 -->
       <div class="price-card">
         <div>
-          <div class="name">오전반</div>
-          <div class="desc">오전 10시 – 오후 4시</div>
+          <span class="badge">🎉 WELCOME BACK</span>
+          <div class="name">예전 이용 학생 특별 할인가</div>
+          <div class="desc">다시 찾아준 학생 대상 · 6시간 당</div>
         </div>
-        <div class="amount">15,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
+        <div class="amount"><span class="was">20,000원</span>15,000원</div>
       </div>
-      <div class="price-card">
-        <div>
-          <div class="name">오후반</div>
-          <div class="desc">오후 4시 – 오후 10시</div>
-        </div>
-        <div class="amount">15,000원<span style="font-size:11px;color:var(--muted);font-family:'Pretendard';">/일</span></div>
+      <!-- 여기까지 삭제 -->
+
+      <div class="note-card">
+        <div class="t">💡 이번 시즌, 이렇게 달라졌어요</div>
+        기존: 정해진 오전반 / 오후반 이용<br>
+        <b>이번 시즌: 1~2월 총 순체류시간 기준, 6시간 단위로 가격 책정!</b><br>
+        요일마다 다른 학원 스케줄에 맞춰 숨은 공부 시간을 찾을 수 있어요 🙌
+      </div>
+      <div class="note-card warn">
+        <div class="t">⚠️ 미리 확인해주세요</div>
+        최종 등록 이후에는 적게 이용하더라도 환불이 되지 않아요.
       </div>
     </div>
 
@@ -352,8 +402,8 @@
         <span class="value">평일 15:00–01:00<br>주말 08:00–01:00</span>
       </div>
       <div class="info-row">
-        <span class="label">🕒 관리형 운영시간 (방학)</span>
-        <span class="value">평일/주말 10:00–22:00</span>
+        <span class="label">🕒 관리형 운영시간 (27년 1~2월)</span>
+        <span class="value">주말 포함 매일<br>10:00–22:00</span>
       </div>
     </div>
     <div class="facility-tags">
@@ -369,7 +419,7 @@
 
 <div class="footer-cta" id="contact" style="background-color:#12172B;">
   <h2 class="serif">🙋 지금 바로 상담을 예약해보세요</h2>
-  <p>담당 매니저가 개인별 학습 방향과<br>이용 규칙을 친절하게 안내해드려요 😊</p>
+  <p>혼자서는 힘들어요! 함께 응원하고 힘이 되어줄게요 💛<br>예약해주시면 순차적으로 전화상담 드려요 😊</p>
   <div class="cta-row" style="justify-content:center;">
     <a href="https://naver.me/xNpdrUGc" target="_blank" class="btn-primary">📝 네이버폼으로 상담 예약</a>
     <a href="tel:01081774587" class="btn-secondary">📞 전화 문의</a>
